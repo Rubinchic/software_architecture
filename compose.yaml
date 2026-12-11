@@ -1,0 +1,22 @@
+services:
+  library-api:
+    image: library-api
+    build:
+      context: .
+      dockerfile: src/Library.WebApi/Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      # У контейнері Memcached доступний за іменем сервісу
+      - Memcached__Servers__0__Address=memcached
+      - Memcached__Servers__0__Port=11211
+    depends_on:
+      - memcached
+
+  # Distributed-кеш. Не зберігає дані на диск: після перезапуску кеш порожній,
+  # і застосунок поступово наповнює його з БД
+  memcached:
+    image: memcached:1.6-alpine
+    command: ["memcached", "-m", "64"]
+    ports:
+      - "11211:11211"

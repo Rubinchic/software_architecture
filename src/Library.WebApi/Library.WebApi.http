@@ -1,0 +1,22 @@
+@host = http://localhost:5152
+
+### Додати книгу до каталогу
+POST {{host}}/api/catalog/books
+Content-Type: application/json
+
+{ "isbn": "978-0-13-468599-1", "title": "The Pragmatic Programmer", "author": "D. Thomas, A. Hunt", "year": 2019, "copies": 2 }
+
+### Каталог
+GET {{host}}/api/catalog/books
+
+### Зареєструвати читача
+POST {{host}}/api/lending/readers
+Content-Type: application/json
+
+{ "fullName": "Сукач Валерій", "email": "student@example.com" }
+
+### Видати книгу
+POST {{host}}/api/lending/loans
+Content-Type: application/json
+
+{ "readerId": "{{readerId}}", "bookId": "{{bookId}}" }
